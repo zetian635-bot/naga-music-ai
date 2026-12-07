@@ -36,20 +36,21 @@ export async function POST(req: Request) {
     const styleTags = `${genre}, ${mood}`;
 
     const createRes = await fetch(`${baseUrl}/api/v1/generate`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        prompt: hasCustomLyrics ? lyrics : prompt,
-        style: styleTags,
-        title: prompt.slice(0, 40),
-        customMode: hasCustomLyrics,
-        instrumental: isInstrumental,
-        model: "V4",
-      }),
-    });
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          prompt: hasCustomLyrics ? lyrics : prompt,
+          style: styleTags,
+          title: prompt.slice(0, 40),
+          customMode: hasCustomLyrics,
+          instrumental: isInstrumental,
+          model: "V4",
+          callBackUrl: `${new URL(req.url).origin}/api/callback`,
+        }),
+      });
 
     const createData = await createRes.json().catch(() => ({}));
 
